@@ -80,18 +80,12 @@ function RecibirTarea()
 }
 
 function AsignarID(tareas){
-    let ID = 0;
-    if (tareas.length === 0){
-        return ID;
+
+    if (tareas.length === 0) {
+        return 0;
     }
-    else {
-        for(let i = 0; i < tareas.length; i++) {
-            if (tareas[i].ID > ID){
-                ID = tareas[i].ID;
-            }    
-        }
-        return ID + 1;
-    }
+    
+    return tareas[tareas.length - 1].ID + 1;
 }
 
 function MostrarTareas(tareasFiltradas){
