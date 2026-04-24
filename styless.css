@@ -1,0 +1,254 @@
+:root {
+    --color-fondo-app: black;
+    --color-card: rgb(207, 207, 207);
+    --color-borde: #334155;
+    --color-texto: black;
+    --color-secundario: #94a3b8;
+    --color-primario: #1e30fa;
+    --color-fondo-botones: #1e30fa;
+    --color-fondo-botones-hover: white;
+    --color-letra-botones: white;
+    --color-letra-botones-hover: black;
+
+    --sombra-botones: 0px 5px 10px rgba(0, 0, 0, 0.413);
+    --sombra-card: 0px 10px 50px rgba(255, 255, 255, 0.413);
+    --transition-hover: 0.2s;
+    --radius-botones: 10px;
+}
+
+.btn {
+    background-color: var(--color-fondo-botones);
+    color: var(--color-letra-botones);
+}
+
+body {
+    margin: 0;
+    background-color: var(--color-fondo-app);
+    color: #1f2937;
+    font-family: sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.layout-card {
+    margin: 0 auto;
+    width: 50%;
+    min-height: 600px;
+    border: 2px;
+    background-color: var(--color-card);
+    color: #111827;
+    box-shadow: var(--sombra-card);
+    border-radius: 20px;
+    display: grid;
+    grid-template-areas: 'header'
+                         'input-tarea'
+                         'filtros'
+                         'lista-tareas'
+                         'eliminar-tareas';
+    grid-template-rows: auto auto auto 1fr;
+    overflow: hidden;
+}
+
+.header {
+    grid-area: header;
+    background-color: var(--color-card);
+    border-bottom: 2px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.input-tarea {
+    grid-area: input-tarea;
+    background-color: var(--color-card);
+    padding: 30px;
+
+    display: grid;
+    grid-template-areas: 'texto'
+                         'form';
+    justify-content: center;
+    align-content: center;
+}
+
+.input-tarea-texto {
+    grid-area: texto;
+    text-align: center;
+}
+
+.input-tarea-form {
+    grid-area: form;   
+}
+
+.input-tarea-form input {
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid #d1d5db;
+    background-color: #f1f5f9;
+    transition: 0.2s;
+}
+
+.input-tarea-form input:focus {
+    border-color: #3b82f6;
+    background-color: #fff;
+}
+
+.input-tarea-form button {
+    border: none;
+    background-color: var(--color-primario);
+    border-radius: 5px;
+}
+
+.input-tarea-form button:hover {
+    background-color: var(--color-fondo-botones-hover);
+    color: var(--color-letra-botones-hover);
+    transition: var(--transition-hover);
+    box-shadow: var(--sombra-botones);
+}
+
+.filtros {
+    grid-area: filtros;
+    background-color: var(--color-card);  
+    padding: 20px;
+
+    display: grid;
+    grid-template-areas: 'titulo'
+                         'boton';
+    grid-template-rows: auto 1fr;
+}
+
+.titulo-filtro {
+    grid-area: titulo;
+}
+
+.titulo-filtro h3 {
+    width: 100%;
+    text-align: center;
+    font-size: 20px;
+}
+
+.boton-filtro {
+    grid-area: boton;
+    display: flex;
+    justify-content: center;
+
+    gap: 15px;
+    font-size: 20px;
+}
+
+.boton-filtro button {
+    border: none;
+    border-radius: var(--radius-botones);
+    background-color: var(--color-fondo-botones);
+    color: var(--color-letra-botones);
+    padding: 8px 16px;
+    justify-content: space-between;
+    font-size: 20px;
+}
+
+.boton-filtro button:hover {
+    transition: var(--transition-hover);
+    background-color: var(--color-fondo-botones-hover);
+    color: var(--color-letra-botones-hover);
+    box-shadow: var(--sombra-botones);
+}
+
+.lista-tareas {
+    width: 100%;
+    max-height: 300px;
+    grid-area: lista-tareas;
+    background-color: var(--color-card);  
+    overflow-y: auto;
+}
+
+.contenedor-items-tareas {
+    display: grid;
+    grid-template-columns: 1fr 50px 120px 100px;
+    align-items: center;
+    background-color: var((var(--color-card)));
+    border: 1px solid #232d3e;
+    transition: all 0.2s ease;
+
+    padding: 12px 16px;
+    margin: 10px 0;
+
+    border-radius: 10px;
+}
+
+.contenedor-items-tareas:hover {
+    transform: translateY(-4px);
+    box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.4);
+}
+
+.contenedor-items-tareas p {
+    padding-left: 5px;
+}
+
+.contenedor-items-tareas input[type="checkbox"] {
+    transform: scale(1.2);
+}
+
+.contenedor-items-tareas span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.tarea-usuario-pendiente {
+    color: black; 
+    font-weight: 600;
+}
+
+.tarea-usuario-completada {
+    color: #00a43d; 
+    font-weight: 600;
+    text-decoration: line-through;
+    opacity: 0.7;
+}
+
+.eliminar-tareas {
+    grid-area: eliminar-tareas;
+    background-color: var(--color-card); 
+    display: flex;
+    justify-content: center;
+}
+
+#btnEliminarTareas {
+    width: 30%;
+    height: 30px;
+    margin: 10px;
+    background-color: var(--color-fondo-botones);
+    color: var(--color-letra-botones);
+    border: none;
+    outline: none;
+    border-radius: var(--radius-botones);
+}
+
+#btnEliminarTareas:hover {
+    background-color: var(--color-fondo-botones-hover);
+    color: var(--color-letra-botones-hover);
+    transition: var(--transition-hover);
+    box-shadow: var(--sombra-botones);
+}
+
+.btnEliminarTarea{
+    background-color: #ef4444;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 6px 10px;
+    font-size: 14px;
+}
+
+.btnEliminarTarea:hover{
+    background-color: var(--color-fondo-botones-hover);
+    color: var(--color-letra-botones-hover);
+    transition: var(--transition-hover);
+    cursor: pointer;
+}
+
+.checkboxTarea{
+    cursor: pointer;
+}

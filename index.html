@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="styless.css">
+    <script src="script.js"></script>
+    <title>To-Do-List</title>
+</head>
+<body>
+    <div class="layout-card">
+        <div class="header">
+            <h3>MI LISTA DE TAREAS</h3>
+        </div>
+
+        <div class="input-tarea">
+            <div class="input-tarea-texto">
+                <h3>Agregar tarea a la lista</h3>
+            </div>
+            <form class="input-tarea-form">
+                <input type="text" id="txtTarea" placeholder="Escribite una tarea pa">
+                <button type="button" class="btn" id="btnAgregarTarea">Agregar</button>
+            </form>
+        </div>
+
+        <div class="filtros">
+            <div class="titulo-filtro">
+                <h3>Filtrar tareas</h3>
+        </div>
+
+        <div class="boton-filtro">
+                <button type="button" class="btn" id="btnFiltrarTodas">Todas</button>
+                <button type="button" class="btn" id="btnFiltrarPendientes">Pendientes</button>
+                <button type="button" class="btn" id="btnFiltrarCompletadas">Completadas</button>
+            </div>
+        </div>
+
+        <div class="lista-tareas" id="lista-tareas">
+            <!-- TAREAS -->
+        </div> 
+        
+        <div class="eliminar-tareas">
+            <button id="btnEliminarTareas">Eliminar Tareas</button>
+        </div>
+    </div>
+</body>
+</html>
